@@ -22,8 +22,10 @@ CFG = {"expected_channel_id": "UC" + "a" * 22, "category_id": "27", "contains_sy
        "keyring_user": "promo-oauth-credentials", "campaigns": ["pilotmycareer"]}
 
 
+@unittest.skipUnless((pq.ROOT / "promo" / "pilotmycareer" / "campaign.json").is_file(),
+                     "local campaign content is not in the repository")
 class RealCampaignTests(unittest.TestCase):
-    """The committed PilotMyCareer campaign must always produce valid YouTube metadata."""
+    """The local PilotMyCareer campaign must always produce valid YouTube metadata."""
 
     def setUp(self):
         self.posts = pq.posts([pq.load_campaign("pilotmycareer")])
