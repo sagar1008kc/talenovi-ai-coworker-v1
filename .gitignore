@@ -58,5 +58,7 @@ config/voice_roster.json
 # Locally compiled helpers
 tools/bin/
 
-# Promo Shorts rendered locally from promo/<campaign>/images (regenerable)
-promo/*/videos/
+# Campaign content and the personal music manifest (see examples/ for templates)
+/promo/
+assets/music/*
+!assets/music/README.md

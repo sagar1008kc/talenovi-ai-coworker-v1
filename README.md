@@ -41,7 +41,7 @@ flowchart LR
 | Assembly, mixing, loudness | FFmpeg |
 | 16:9 reframing | Apple Vision face detection, run locally |
 
-Model IDs, parameters and prices are kept in [`config/providers.json`](config/providers.json) with their sources and verification dates.
+The design is described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Model IDs, parameters and prices are kept in [`config/providers.json`](config/providers.json) with their sources and verification dates.
 
 ## Requirements
 
@@ -111,13 +111,14 @@ Characters and locations are added with `character-add` and `location-add`. Run 
 |---|---|
 | `director.py`, `studio/director/` | Episode pipeline: bible, shotlist, generation, QA, assembly |
 | `youtube_queue.py`, `upload_youtube.py` | Upload queue and single-video uploader |
-| `promo_queue.py`, `promo/` | Separate queue that turns promotional images into Shorts |
+| `promo_queue.py` | Separate queue that turns promotional images into Shorts |
 | `main.py`, `studio/` | Shared modules, an earlier still-image pipeline, and a separate factual-video pipeline |
 | `config/` | Provider catalog, spending caps, example account settings |
 | `.claude/`, `CLAUDE.md` | Rules, skills and agents for Claude Code |
+| `docs/`, `examples/` | Architecture document and content templates |
 | `tests/` | Unit tests; provider calls are mocked |
 
-Generated shows, media, reports, upload ledgers and account settings stay on the local machine and are ignored by Git.
+This repository contains code, configuration templates and documentation only. Stories, shows, campaign artwork, music, generated media, reports, upload ledgers and account settings stay on the local machine and are ignored by Git.
 
 ## Uploading to YouTube
 
@@ -131,10 +132,7 @@ Story uploads are private or unlisted only. The promo queue has its own setting 
 .venv/bin/python -m unittest discover -s tests
 ```
 
-Two tests depend on the local setup:
-
-- `test_end_to_end_dry_run_renders_and_validates_both_formats` needs an FFmpeg build with `libass`.
-- `test_every_post_is_valid` needs the licensed music files listed in `assets/music/provenance.json`, which are not distributed here.
+`test_end_to_end_dry_run_renders_and_validates_both_formats` needs an FFmpeg build with `libass`. Tests of local campaign content are skipped when that content is absent.
 
 ## Security
 
