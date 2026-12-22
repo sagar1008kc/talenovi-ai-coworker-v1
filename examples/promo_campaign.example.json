@@ -1,0 +1,32 @@
+{
+  "_about": "Copy to promo/<slug>/campaign.json, with the artwork in promo/<slug>/images/. Post ids are permanent: append new posts with the next id. image_sha256 pins each post to its artwork; replace the placeholder with the real hash.",
+  "campaign": "Example Campaign",
+  "slug": "example-campaign",
+  "site": "https://www.example.com",
+  "video": {
+    "seconds": 15,
+    "min_seconds": 10,
+    "zoom": 0.04,
+    "audio_rotation": []
+  },
+  "description_template": "{hook}\n\n{audience}\n\nLearn more: {site}\n\nThe people and scenes in this video are AI-generated.\n\n{music}\n\n{hashtags}",
+  "base_hashtags": [
+    "Shorts"
+  ],
+  "base_tags": [
+    "example"
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "image": "images/01-example.png",
+      "image_sha256": "<sha256 of the image file>",
+      "title": "Example title",
+      "hook": "One honest sentence about the offer.",
+      "audience": "Who this is for.",
+      "hashtags": [
+        "Example"
+      ]
+    }
+  ]
+}
