@@ -1,17 +1,22 @@
-# TaleNovi Studio — Claude Code skills index
+# Claude Code skills
 
-**Actual Claude Code skills** live in `.claude/skills/<skill-name>/SKILL.md`. This file is only a human-readable guide.
+The skills live in `.claude/skills/<skill-name>/SKILL.md`. This page is an index.
 
-| Command in Claude Code | Purpose |
+| Command | Purpose |
 |---|---|
-| `/make-episode` | **Autonomous, one episode per request**: "start a new story, X, 5/6 episodes", "continue <slug>", "show status for <slug>" |
-| `/character-casting` | Original cast, voice-role assignment from the roster, 5–6-part causal arc, story identity, lock |
-| `/series-bible` | Story world, anchors and season plan |
-| `/write-episode` | Script + multi-shot storyboard from locked canon |
-| `/continuity-audit` | Canon, character and timeline consistency (fixes the draft) |
-| `/originality-check` | Duplicate/derivative and asset-rights review |
-| `/production-director` | Paid generation and render within `config/studio.json` caps |
-| `/release-review` | Claude's frame-by-frame review, bounded fixes, canon approval |
+| `/make-episode` | Take one episode from request to approved master: shotlist, production, QA, review and 16:9 cut |
+| `/character-casting` | Design the recurring cast, assign voice roles, then generate, check and lock the references |
+| `/series-bible` | Plan the season, locations and sound identity |
+| `/write-episode` | Write a 15-22 shot episode shotlist from the locked bible and canon |
+| `/continuity-audit` | Check a shotlist against canon, the bible, chronology and character knowledge |
+| `/originality-check` | Review a script for derivative structure, duplication and asset-rights risks |
+| `/production-director` | Run paid generation within the caps in `config/studio.json` |
+| `/release-review` | Review the finished episode, request targeted shot fixes, then approve |
 
-Typical use: *"Start a new story, The Rain Shop, 5 episodes."*, *"Continue the-rain-shop."*, *"Show status for the-rain-shop."* Free helpers: `main.py story-start | story-continue | story-status | review-sheet | reject-take | cleanup`.
-Autonomous mode runs without approval stops but never uploads, never raises caps and never buys credits.
+Example requests:
+
+- "Start a new show, The Rain Shop, 24 episodes."
+- "Next episode of the-rain-shop."
+- "Status of the-rain-shop."
+
+Skills never raise spending caps, buy credits or publish videos.

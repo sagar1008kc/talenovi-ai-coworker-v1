@@ -46,10 +46,13 @@ shows/
 uploads/
 outputs/
 renders/
+/longform/
+/story-series/
 
 # Account-specific config (copy the *.example.json files)
 config/youtube_upload.json
 config/promo_youtube.json
+config/tiktok_upload.json
 config/voice_roster.json
 
 # Locally compiled helpers
